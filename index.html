@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine, Maha?</title>
+    <style>
+        /* Body settings */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f4e0e8; /* Soft pink to match the image's vibe */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            background-image: url('4ca73535-7062-44ad-b440-93d83a7091cf.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6); /* Dim the background slightly to make text readable */
+            position: relative; /* Set this so we can position the button correctly */
+        }
+
+        /* Full-page background image with animation */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('00o.png'); /* Your uploaded image */
+            background-size: cover;
+            background-position: center;
+            animation: zoomIn 10s infinite alternate; /* Animation to zoom in and out */
+            z-index: -1; /* Keeps the background behind the content */
+        }
+
+        /* Animation to zoom the background image */
+        @keyframes zoomIn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Play song button at the bottom */
+        .button {
+            position: absolute;
+            bottom: 20px; /* Position it at the bottom */
+            left: 50%;
+            transform: translateX(-50%); /* Center it horizontally */
+            padding: 15px 30px;
+            background-color: #D8A7D9; /* Soft purple color */
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            z-index: 1; /* Ensure button is on top of other elements */
+        }
+
+        .button:hover {
+            background-color: #B26BAF; /* Darker purple on hover */
+        }
+
+        /* Button animation on click */
+        .button:active {
+            transform: scale(1.1); /* Slightly enlarge when pressed */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Full-page background -->
+    <div class="background"></div>
+
+    <!-- Play song button at the bottom -->
+    <button class="button" id="playButton" onclick="playSong()">Play Song</button>
+
+    <!-- Audio player for background music (initially paused) -->
+    <audio id="backgroundMusic" preload="auto">
+        <source src="A girl with my soul بروحي فتاة عبدالرحمن محمد (lyrics).mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Function to play the song when the button is clicked
+        function playSong() {
+            var audio = document.getElementById("backgroundMusic");
+            var button = document.getElementById("playButton");
+
+            // Play the song
+            audio.play();
+
+            // Disable the button after the song starts
+            button.disabled = true;
+            button.textContent = "Playing...";
+        }
+    </script>
+
+</body>
+</html>
